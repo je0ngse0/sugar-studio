@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fff9f0">
+<title>슈가 스튜디오 · 케이크 만들기 게임</title>
+<meta name="description" content="시트를 고르고 크림을 바른 뒤 토핑으로 꾸미는 작은 케이크 공방.">
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">✿</span><span>Sugar Studio<span class="brand-ko">슈가 스튜디오</span></span></a>
+  <div class="modes" aria-label="게임 모드">
+    <button id="free" class="mode active" aria-pressed="true">자유 꾸미기</button>
+    <button id="orders" class="mode" aria-pressed="false">주문 챌린지</button>
+  </div>
+  <button id="sound" class="icon-button" aria-label="소리 켜기" aria-pressed="false" title="소리 켜기"></button>
+</header>
+<main>
+  <div class="intro">
+    <div><h1 id="heading">오늘의 케이크<span>.</span></h1><p id="subheading">시트부터 토핑까지, 취향대로 한 조각.</p></div>
+    <div class="score" id="score" hidden></div>
+  </div>
+  <section id="ticket" class="ticket" hidden></section>
+  <div class="workroom">
+    <section class="stage" aria-label="케이크 작업대">
+      <div class="stage-head"><span class="stage-label"><span aria-hidden="true">✦</span> 케이크 작업대</span><div class="history">
+        <button id="undo" class="icon-button" aria-label="실행 취소" title="실행 취소" disabled></button>
+        <button id="redo" class="icon-button" aria-label="다시 실행" title="다시 실행" disabled></button>
+      </div></div>
+      <canvas id="cake" width="800" height="520" tabindex="0" role="button" aria-label="케이크 윗면. 토핑을 고른 뒤 클릭하거나 방향키와 Enter로 놓을 수 있어요."></canvas>
+      <p class="stage-tip" id="tip"><span aria-hidden="true">✧</span> 토핑을 고르고 케이크 위를 눌러보세요</p>
+    </section>
+    <section class="toolbox" aria-label="재료와 도구">
+      <div class="steps" aria-label="제작 순서">
+        <button data-step="0"><span>01</span> 시트</button>
+        <button data-step="1"><span>02</span> 아이싱</button>
+        <button data-step="2"><span>03</span> 토핑</button>
+      </div>
+      <div class="tool-content">
+        <div class="panel-title"><h2 id="panel-heading">토핑 고르기</h2><p id="panel-tip"></p></div>
+        <div id="palette" class="palette"></div>
+        <div class="extras"><div id="extra-controls"></div><button class="text-button" id="reset">처음부터</button></div>
+      </div>
+      <div class="finish-area"><button id="advance" class="finish"></button></div>
+    </section>
+  </div>
+  <div class="footer"><span>✿ &nbsp; SUGAR STUDIO</span><span>달콤한 건 직접 만들 때 더 재밌으니까.</span></div>
+</main>
+<dialog id="result" aria-labelledby="result-title">
+  <div class="result-inner">
+    <button id="close-result" class="icon-button close" aria-label="닫기">×</button>
+    <div id="sparkles" aria-hidden="true"></div>
+    <div id="result-art"></div>
+    <h2 id="result-title"></h2><p id="result-note"></p>
+    <div id="result-items"></div>
+    <div class="result-actions"><button id="result-secondary" class="secondary"></button><button id="result-main" class="finish"></button><a id="result-download" class="finish" download="sugar-studio-cake.png" hidden>이미지 저장</a></div>
+  </div>
+</dialog>
+</body>
+</html>
